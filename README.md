@@ -15,7 +15,7 @@ python3 -m http.server 4173
 Then open http://localhost:4173. No package installation or build step is required. `index.html` contains the website’s HTML, CSS, JavaScript, original SVG illustrations, fonts, and demo clip. First-party application code is readable inside its module script; the WebAssembly wrapper is third-party generated code.
 
 1. Choose a video, or try the included illustrated demo.
-2. Scrub the timeline or enter a time in seconds.
+2. Hover over the timeline for a thumbnail and timestamp. Drag to select a frame, or enter a time in seconds and click **Jump to** (Enter works too). Use **−0.1 s** and **+0.1 s** for fine adjustments.
 3. Review or manually change the recording date/time and GPS.
 4. Choose a filename, JPEG or HEIC (`.HEIC`), and quality, then export.
 
@@ -26,6 +26,12 @@ Common MP4/QuickTime recording dates, Apple keyed tags, legacy GPS, and 3GPP loc
 MetaFrame does not use the downloaded file’s modification date. It reads embedded recording metadata or a Google Takeout sidecar. Dates are displayed and embedded in **UTC**. The original recording timestamp is the default; an optional checkbox adds the selected frame’s offset.
 
 For edited or transcoded videos, verify that the embedded container creation date still reflects the original recording time. Missing metadata stays blank and can be entered manually.
+
+## Playback and timeline preview
+
+Video playback includes sound by default; **Sound on/off** toggles mute. The timeline shows a small thumbnail and timestamp on hover, keyboard focus and touch scrubbing. A separate silent decoder prepares previews locally without interrupting playback or changing the selected frame. Thumbnails load on demand and use a small bounded memory cache.
+
+**Jump to** is an explicit button: enter seconds, then click it or press Enter. The ±0.1-second buttons accumulate repeated clicks even while earlier frames are still decoding.
 
 ## Copy GPS from another media file
 
