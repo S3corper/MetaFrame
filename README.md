@@ -1,0 +1,50 @@
+# MetaFrame
+
+**Keep the moment. Keep the story.**
+
+A hand-drawn editorial website for saving a video frame with the original recording time and location. The video and its metadata stay on your device.
+
+## Use it
+
+Serve this repository with any static HTTPS host, or run:
+
+```sh
+python3 -m http.server 4173
+```
+
+Then open http://localhost:4173. No package installation or build step is required. `index.html` contains the website’s HTML, CSS, JavaScript, original SVG illustrations, fonts, and demo clip. First-party application code is readable inside its module script; the WebAssembly wrapper is third-party generated code.
+
+1. Choose a video, or try the included illustrated demo.
+2. Scrub the timeline or enter a time in seconds.
+3. Review or manually change the recording date/time and GPS.
+4. Choose a filename, JPEG or HEIC, and quality, then export.
+
+Common MP4/QuickTime recording dates, Apple keyed tags, legacy GPS, and 3GPP location metadata are supported. Google Takeout JSON can supply or override missing dates/GPS. GPS can be removed before export. The image uses the video’s original resolution.
+
+## Recording time, never download time
+
+MetaFrame does not use the downloaded file’s modification date. It reads embedded recording metadata or a Google Takeout sidecar. Dates are displayed and embedded in **UTC**. The original recording timestamp is the default; an optional checkbox adds the selected frame’s offset.
+
+For edited or transcoded videos, verify that the embedded container creation date still reflects the original recording time. Missing metadata stays blank and can be entered manually.
+
+## JPEG and HEIC
+
+Both formats contain EXIF recording time and GPS when provided. JPEG encoding is native to the browser. HEIC downloads a pinned, SHA-256-verified WebAssembly encoder from jsDelivr and runs it locally in a worker. The codec download sends no video, frame or metadata. HEIC therefore needs an internet connection for its encoder download.
+
+The HEIC encoder is @pbk20191/icodec 0.9.3 (libheif + x265). Its pinned binary hash is `eff631d18612e715b027943a72aad8a1a9b51e11fea1f1abcb3720f62a38236c`. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for notices, licenses and upstream source.
+
+## Limits and privacy
+
+- Video codec support depends on your browser; HEVC may need a compatible browser/device.
+- Seeking is approximate, not guaranteed frame-index accuracy.
+- Timed GPS tracks, proprietary camera metadata, HDR preservation, batch export and cloud storage are not implemented.
+- Exports are 8-bit browser-rendered images; HDR may be tone-mapped to SDR.
+- HEIC can take time on large frames. Exports above 40 megapixels are rejected and HEIC jobs time out after three minutes.
+- Takeout `(0, 0)` coordinates are treated as an absent placeholder; that point can still be entered manually.
+- Some image viewers expose fewer EXIF fields than others.
+- Closing or reloading clears editing state. Source videos are unchanged.
+- There are no uploads, accounts, analytics, or cloud media storage.
+
+## Verification
+
+The implementation was checked in Chrome at desktop, tablet and narrow mobile sizes. JPEG and HEIC metadata were independently read with ExifTool; HEIC also decoded with macOS image tools. Seven modular-source tests cover recording date preservation, absence of download-date fallback, keyed QuickTime metadata, Takeout precedence, filename validation, malformed boxes, and EXIF roundtrips.
