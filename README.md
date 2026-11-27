@@ -17,7 +17,7 @@ Then open http://localhost:4173. No package installation or build step is requir
 1. Choose a video, or try the included illustrated demo.
 2. Scrub the timeline or enter a time in seconds.
 3. Review or manually change the recording date/time and GPS.
-4. Choose a filename, JPEG or HEIC, and quality, then export.
+4. Choose a filename, JPEG or HEIC (`.HEIC`), and quality, then export.
 
 Common MP4/QuickTime recording dates, Apple keyed tags, legacy GPS, and 3GPP location metadata are supported. Google Takeout JSON can supply or override missing dates/GPS. GPS can be removed before export. The image uses the video’s original resolution.
 
@@ -26,6 +26,12 @@ Common MP4/QuickTime recording dates, Apple keyed tags, legacy GPS, and 3GPP loc
 MetaFrame does not use the downloaded file’s modification date. It reads embedded recording metadata or a Google Takeout sidecar. Dates are displayed and embedded in **UTC**. The original recording timestamp is the default; an optional checkbox adds the selected frame’s offset.
 
 For edited or transcoded videos, verify that the embedded container creation date still reflects the original recording time. Missing metadata stays blank and can be entered manually.
+
+## Copy GPS from another media file
+
+Choose **Copy GPS from media** in Location, then select a photo or video. MetaFrame copies only validated latitude and longitude; the current recording date, selected frame and source video stay unchanged. If the selected file has no usable GPS, an error appears and the current coordinates are kept. Common JPEG, PNG, WebP, TIFF and HEIC/HEIF EXIF and MP4/MOV GPS are supported.
+
+Playback and seeking are coordinated: rapid timeline changes settle at the latest requested time, and export waits for a decoded frame. HEIC downloads use the uppercase `.HEIC` extension.
 
 ## JPEG and HEIC
 
@@ -47,4 +53,4 @@ The HEIC encoder is @pbk20191/icodec 0.9.3 (libheif + x265). Its pinned binary h
 
 ## Verification
 
-The implementation was checked in Chrome at desktop, tablet and narrow mobile sizes. JPEG and HEIC metadata were independently read with ExifTool; HEIC also decoded with macOS image tools. Seven modular-source tests cover recording date preservation, absence of download-date fallback, keyed QuickTime metadata, Takeout precedence, filename validation, malformed boxes, and EXIF roundtrips.
+The implementation was checked in Chrome at desktop, tablet and narrow mobile sizes. JPEG and HEIC metadata were independently read with ExifTool; HEIC also decoded with macOS image tools. The modular-source tests cover recording date preservation, absence of download-date fallback, keyed QuickTime metadata, Takeout precedence, filename validation, malformed boxes, and EXIF roundtrips.
