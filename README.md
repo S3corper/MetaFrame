@@ -2,7 +2,7 @@
 
 **Keep the moment. Keep the story.**
 
-A hand-drawn editorial website for saving a video frame with the original recording time and location. The video and its metadata stay on your device.
+A hand-drawn editorial photo and video metadata editor. Import an image to edit its capture date/time and GPS, or extract a video frame with its original metadata. Everything stays on your device.
 
 ## Use it
 
@@ -14,8 +14,8 @@ python3 -m http.server 4173
 
 Then open http://localhost:4173. No package installation or build step is required. `index.html` contains the website’s HTML, CSS, JavaScript, original SVG illustrations, fonts, and demo clip. First-party application code is readable inside its module script; the WebAssembly wrapper is third-party generated code.
 
-1. Choose a video, or try the included illustrated demo.
-2. Hover over the timeline for a thumbnail and timestamp. Drag to select a frame, or enter a time in seconds and click **Jump to** (Enter works too). Use **−0.1 s** and **+0.1 s** for fine adjustments.
+1. Choose a photo or video, or try the illustrated video demo.
+2. For a photo, edit its date/time and GPS directly; video controls are hidden. For a video, hover for a thumbnail, drag to select a frame, or enter seconds and use **Jump to** (Enter also works). Use **−0.1 s** and **+0.1 s** for fine adjustments.
 3. Review or manually change the recording date/time and GPS.
 4. Choose a filename, JPEG or HEIC (`.HEIC`), and quality, then export.
 
@@ -26,6 +26,12 @@ Common MP4/QuickTime recording dates, Apple keyed tags, legacy GPS, and 3GPP loc
 MetaFrame does not use the downloaded file’s modification date. It reads embedded recording metadata or a Google Takeout sidecar. Dates are displayed and embedded in **UTC**. The original recording timestamp is the default; an optional checkbox adds the selected frame’s offset.
 
 For edited or transcoded videos, verify that the embedded container creation date still reflects the original recording time. Missing metadata stays blank and can be entered manually.
+
+## Image imports
+
+The importer detects photos and videos from their file contents. JPEG, PNG, WebP, AVIF, GIF and BMP previews use the browser; HEIC uses native decoding when available and a local WebAssembly decoder otherwise. Other image formats depend on browser decoding support. Images show a static preview plus capture date/time, GPS, filename and export settings, with no timeline, playback or video-offset option. Export JPEG or uppercase `.HEIC` at the image’s displayed, orientation-corrected resolution.
+
+Original EXIF capture dates and GPS are read from common photo containers. Explicit date offsets are normalized to UTC. When EXIF has no timezone, the time is labelled **AS STORED** and exported without inventing a UTC offset. Missing capture dates remain blank; file-download dates are never substituted.
 
 ## Playback and timeline preview
 
@@ -41,7 +47,7 @@ Playback and seeking are coordinated: rapid timeline changes settle at the lates
 
 ## JPEG and HEIC
 
-Both formats contain EXIF recording time and GPS when provided. JPEG encoding is native to the browser. HEIC downloads a pinned, SHA-256-verified WebAssembly encoder from jsDelivr and runs it locally in a worker. The codec download sends no video, frame or metadata. HEIC therefore needs an internet connection for its encoder download.
+Both formats contain EXIF recording time and GPS when provided. JPEG encoding is native to the browser. HEIC import/export downloads pinned, SHA-256-verified WebAssembly codecs from jsDelivr when needed and runs them locally in workers. The codec download sends no video, frame or metadata. HEIC therefore needs an internet connection when a codec download is required.
 
 The HEIC encoder is @pbk20191/icodec 0.9.3 (libheif + x265). Its pinned binary hash is `eff631d18612e715b027943a72aad8a1a9b51e11fea1f1abcb3720f62a38236c`. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for notices, licenses and upstream source.
 
