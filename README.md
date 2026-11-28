@@ -69,7 +69,7 @@ The implementation was checked in Chrome at desktop, tablet and narrow mobile si
 
 ### Local time and timezone accuracy
 
-Timezone lookup runs on-device with @photostructure/tz-lookup 11.8.0. Its compact boundaries are approximate; verify media taken near timezone borders and use the timezone selector when needed. Use **Closest city** to search for a nearby city, or select **Automatic** to follow the media’s GPS or stored timezone. The timezone name and UTC offset use the capture date’s daylight saving rules. The [GeoNames](https://www.geonames.org/export/) city catalog is bundled and searched in your browser. Invalid times during the spring clock change are rejected; repeated fall-back times preserve the imported offset when available, otherwise the earlier occurrence is used. Changing GPS re-displays the same capture instant when known.
+Timezone lookup runs on-device with @photostructure/tz-lookup 11.8.0. Its compact boundaries are approximate; verify media taken near timezone borders and use the timezone selector when needed. **Closest city** shows the automatic timezone derived from GPS and updates when coordinates or capture date change. Select a city to keep its timezone fixed while editing location and date; select **Automatic** to resume following GPS or the stored timezone. The timezone name and UTC offset use the capture date’s daylight saving rules. The [GeoNames](https://www.geonames.org/export/) city catalog is bundled and searched in your browser. Invalid times during the spring clock change are rejected; repeated fall-back times preserve the imported offset when available, otherwise the earlier occurrence is used. Changing GPS re-displays the same capture instant when known.
 
 ## Preserve original metadata
 
