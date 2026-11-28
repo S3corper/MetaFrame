@@ -1,5 +1,9 @@
 # Third-party notices
 
+## City search data
+
+The optional timezone city catalog is derived from the [GeoNames geographical database](https://www.geonames.org/export/) under the [Creative Commons Attribution 4.0 International license](https://creativecommons.org/licenses/by/4.0/). MetaFrame selects and compacts records from the November 28, 2026 `cities15000.zip` and `admin1CodesASCII.txt` snapshots, with a few common names and aliases. The catalog contains 24,285 place names and timezone identifiers. Daylight saving rules come from the browser.
+
 ## HEIC encoder
 
 The browser worker uses the HEIC module from **@pbk20191/icodec 0.9.3**, a single-thread WebAssembly build derived from Kaciras/icodec.
