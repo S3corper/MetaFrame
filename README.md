@@ -23,7 +23,7 @@ Common MP4/QuickTime recording dates, Apple keyed tags, legacy GPS, and 3GPP loc
 
 ## Recording time, never download time
 
-MetaFrame does not use the downloaded file’s modification date. It reads embedded recording metadata or a Google Takeout sidecar. Dates are displayed and embedded in **UTC**. The original recording timestamp is the default; an optional checkbox adds the selected frame’s offset.
+MetaFrame does not use the downloaded file’s modification date. It reads embedded recording metadata or a Google Takeout sidecar. Dates display in the **GPS location’s local timezone**, with daylight saving at the capture date. JPEG/HEIC exports embed local time and its UTC offset. Use the timezone selector to correct the automatic timezone. Without GPS, the file’s recorded offset is preserved; when neither is available, the time stays as stored. The original recording timestamp is the default; an optional checkbox adds the selected frame’s offset.
 
 For edited or transcoded videos, verify that the embedded container creation date still reflects the original recording time. Missing metadata stays blank and can be entered manually.
 
@@ -31,7 +31,7 @@ For edited or transcoded videos, verify that the embedded container creation dat
 
 The importer detects photos and videos from their file contents. JPEG, PNG, WebP, AVIF, GIF and BMP previews use the browser; HEIC uses native decoding when available and a local WebAssembly decoder otherwise. Other image formats depend on browser decoding support. Images show a static preview plus capture date/time, GPS, filename and export settings, with no timeline, playback or video-offset option. Export JPEG or uppercase `.HEIC` at the image’s displayed, orientation-corrected resolution.
 
-Original EXIF capture dates and GPS are read from common photo containers. Explicit date offsets are normalized to UTC. When EXIF has no timezone, the time is labelled **AS STORED** and exported without inventing a UTC offset. Missing capture dates remain blank; file-download dates are never substituted.
+Original EXIF capture dates and GPS are read from common photo containers. Explicit offsets preserve the capture instant while GPS determines the displayed local timezone. When EXIF has no offset but GPS exists, its time is treated as camera-local in that timezone. Without GPS or a recorded offset, it is labelled **AS STORED** and exported without inventing a timezone. Missing capture dates remain blank; file-download dates are never substituted.
 
 ## Playback and timeline preview
 
@@ -66,3 +66,7 @@ The HEIC encoder is @pbk20191/icodec 0.9.3 (libheif + x265). Its pinned binary h
 ## Verification
 
 The implementation was checked in Chrome at desktop, tablet and narrow mobile sizes. JPEG and HEIC metadata were independently read with ExifTool; HEIC also decoded with macOS image tools. The modular-source tests cover recording date preservation, absence of download-date fallback, keyed QuickTime metadata, Takeout precedence, filename validation, malformed boxes, and EXIF roundtrips.
+
+### Local time and timezone accuracy
+
+Timezone lookup runs on-device with @photostructure/tz-lookup 11.8.0. Its compact boundaries are approximate; verify media taken near timezone borders and use the timezone selector when needed. Browser Intl supplies historical UTC offsets and daylight saving rules. Invalid times during the spring clock change are rejected; repeated fall-back times preserve the imported offset when available, otherwise the earlier occurrence is used. Changing GPS re-displays the same capture instant when known.
